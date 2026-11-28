@@ -1,32 +1,15 @@
 # Phoenix Tutorial hello app
 
-The first application from Binh Tran's Phoenix Tutorial is a controller exercise. Its current home page says `Goodbye!` in plain HTML. Follow a single request through the router to see how Phoenix chooses a controller action.
+Binh Tran's first Phoenix Tutorial application gives learners three controller actions and one public URL to experiment with. Opening the home page displays `Goodbye!`. The example shows how changing the action named in a route changes what a visitor sees.
 
-## Start the server
+![The browser shows Goodbye! in the top-left corner.](docs/screenshots/home.png)
 
-Install Elixir 1.19.1 with a compatible Erlang/OTP 28 runtime and start PostgreSQL locally. The Elixir version comes from [elixir_buildpack.config](elixir_buildpack.config). Its Erlang entry is `16.1.1`, which is unsuitable as an OTP release number for this Elixir version.
+## What happens at the home page
 
-Check the PostgreSQL connection in [config/dev.exs](config/dev.exs). The local role must be able to create the `hello_app_dev` database. Start the app from the repository root.
+Phoenix matches `GET /` to `PageController.goodbye/2`. That Elixir function calls `html/2` to send the word straight to the browser. In the same module, `hello/2` sends `¡Chao!` and `home/2` renders the generated welcome template. To try the other greeting locally, change the home route's action from `:goodbye` to `:hello` and reload the same URL. [Router](lib/hello_app_web/router.ex) · [Page controller](lib/hello_app_web/controllers/page_controller.ex)
 
-```sh
-mix setup
-mix phx.server
-```
+The existing controller test requests `/` and checks for the generated welcome text. It fails against the current `goodbye/2` route. [Controller test](test/hello_app_web/controllers/page_controller_test.exs)
 
-Accept the Hex and Rebar installation prompts if this is your first Mix project. Open [localhost:4000](http://localhost:4000/) in a browser. You can also check the response body from another terminal.
+## Run locally
 
-```sh
-curl http://localhost:4000/
-```
-
-The expected body is `Goodbye!` with a capital G and an exclamation mark.
-
-![The browser page contains only the greeting Goodbye! in its top-left corner.](docs/screenshots/home.png)
-
-*The complete home page served by the current controller.*
-
-## Follow the route
-
-[The router](lib/hello_app_web/router.ex) maps `GET /` to `PageController.goodbye/2`. In [the controller](lib/hello_app_web/controllers/page_controller.ex), that action calls `html/2` directly. The same controller also defines a `hello/2` action that returns `¡Chao!` and a `home/2` action that renders the generated welcome template. Only `goodbye/2` is wired to the public home page.
-
-The [page controller test](test/hello_app_web/controllers/page_controller_test.exs) expects the original welcome template at `/`. A failure on that assertion reflects the changed route.
+Use Elixir 1.19.1 and Erlang/OTP 28. The buildpack file's Erlang entry is `16.1.1`. Start PostgreSQL with a role that can create `hello_app_dev`, then run `mix setup` and `mix phx.server` from the repository root. [Buildpack configuration](elixir_buildpack.config) · [Database settings](config/dev.exs) · [Open the home page](http://localhost:4000/)
