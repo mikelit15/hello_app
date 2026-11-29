@@ -20,6 +20,12 @@ The existing controller test requests `/` and checks for the generated welcome t
 
 These are action names inside one controller. Typing `/hello` in the browser does not select the `hello/2` action. The router must first match the requested method and path. None of the three actions stores a visit or reads a greeting from the database.
 
+## Trace the failing welcome-page test
+
+Run `mix test test/hello_app_web/controllers/page_controller_test.exs` from the project root. The test makes the same `GET /` as the browser and calls `html_response(conn, 200)`. The response meets the status check. The assertion then looks for the words `Peace of mind from prototype to production` in a body that contains only `Goodbye!`.
+
+You can use that test to try either version of the exercise. To keep the farewell, change the expected body in a local copy to `Goodbye!` and repeat the test. To test the generated home page, keep the original assertion and route `/` to `:home`. Both experiments use the same request, so the difference is visible in the response itself.
+
 ## Run locally
 
 Use Elixir 1.19.1 and Erlang/OTP 28. The buildpack file's Erlang entry is `16.1.1`. Start PostgreSQL with a role that can create `hello_app_dev`, then run `mix setup` and `mix phx.server` from the repository root. [Buildpack configuration](elixir_buildpack.config) · [Database settings](config/dev.exs) · [Open the home page](http://localhost:4000/)
