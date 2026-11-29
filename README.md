@@ -10,6 +10,16 @@ Phoenix matches `GET /` to `PageController.goodbye/2`. That Elixir function call
 
 The existing controller test requests `/` and checks for the generated welcome text. It fails against the current `goodbye/2` route. [Controller test](test/hello_app_web/controllers/page_controller_test.exs)
 
+## Compare the three actions
+
+| Action at `/` | What Phoenix sends | Where to change the output |
+| --- | --- | --- |
+| `:goodbye` (current route) | The literal text `Goodbye!` as an HTML response | The string passed to `html/2` |
+| `:hello` | The literal text `¡Chao!` as an HTML response | The other greeting in the controller |
+| `:home` | The rendered Phoenix welcome page | [The HEEx home template](lib/hello_app_web/controllers/page_html/home.html.heex) |
+
+These are action names inside one controller. Typing `/hello` in the browser does not select the `hello/2` action. The router must first match the requested method and path. None of the three actions stores a visit or reads a greeting from the database.
+
 ## Run locally
 
 Use Elixir 1.19.1 and Erlang/OTP 28. The buildpack file's Erlang entry is `16.1.1`. Start PostgreSQL with a role that can create `hello_app_dev`, then run `mix setup` and `mix phx.server` from the repository root. [Buildpack configuration](elixir_buildpack.config) · [Database settings](config/dev.exs) · [Open the home page](http://localhost:4000/)
